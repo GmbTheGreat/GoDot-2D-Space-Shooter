@@ -1,0 +1,118 @@
+[gd_scene load_steps=9 format=3 uid="uid://dnpqxn5tptoh1"]
+
+[ext_resource type="Script" uid="uid://122swgax8e3f" path="res://scripts/MainMenu.gd" id="1_0ykhv"]
+[ext_resource type="Texture2D" uid="uid://dsepvxy7aqa7s" path="res://assets/main menu.png" id="2_2wh52"]
+[ext_resource type="FontFile" uid="uid://dpgcgwpxu8u85" path="res://BoldPixels.ttf" id="3_2wh52"]
+[ext_resource type="Texture2D" uid="uid://daekw5xycicts" path="res://assets/sound.png" id="4_826wr"]
+[ext_resource type="Texture2D" uid="uid://0qbxkvwue7qo" path="res://assets/back.png" id="4_l72w3"]
+[ext_resource type="AudioStream" uid="uid://bax1n0cojel4y" path="res://sounds/UI.ogg" id="4_ow34m"]
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_ow34m"]
+color = Color(0.987667, 1, 0.26, 1)
+thickness = 6
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_l72w3"]
+color = Color(0, 0.116667, 1, 1)
+thickness = 6
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_0ykhv")
+
+[node name="Background" type="Sprite2D" parent="."]
+position = Vector2(200, 300)
+scale = Vector2(0.390625, 0.390625)
+texture = ExtResource("2_2wh52")
+
+[node name="Control" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 130.0
+offset_top = 213.0
+offset_right = 200.0
+offset_bottom = 321.0
+scale = Vector2(2, 2)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control"]
+layout_mode = 0
+offset_right = 70.0
+offset_bottom = 101.0
+
+[node name="Start" type="Button" parent="Control/VBoxContainer"]
+modulate = Color(0.9, 1, 0, 1)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_2wh52")
+text = "Start"
+
+[node name="Score" type="Button" parent="Control/VBoxContainer"]
+modulate = Color(0.901961, 1, 0, 1)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_2wh52")
+text = "Score"
+
+[node name="Options" type="Button" parent="Control/VBoxContainer"]
+modulate = Color(0.901961, 1, 0, 1)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_2wh52")
+text = "Options"
+
+[node name="Quit" type="Button" parent="Control/VBoxContainer"]
+modulate = Color(0.901961, 1, 0, 1)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_2wh52")
+text = "Quit"
+
+[node name="HSlider" type="HSlider" parent="Control"]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.519
+anchor_bottom = 0.519
+offset_top = -4.05201
+offset_right = 146.0
+offset_bottom = 12.948
+scale = Vector2(0.5, 0.5)
+theme_override_styles/slider = SubResource("StyleBoxLine_ow34m")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxLine_l72w3")
+
+[node name="Back" type="Button" parent="Control"]
+visible = false
+layout_mode = 0
+offset_left = -41.5
+offset_top = -10.0
+offset_right = 478.5
+offset_bottom = 510.0
+scale = Vector2(0.05, 0.05)
+icon = ExtResource("4_l72w3")
+
+[node name="Sound" type="Sprite2D" parent="Control"]
+visible = false
+position = Vector2(-20, 56)
+scale = Vector2(0.0328125, 0.0328125)
+texture = ExtResource("4_826wr")
+
+[node name="AudioStreamPlayer2" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_ow34m")
+bus = &"SFX"
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 0
+offset_left = 56.0
+offset_top = 106.0
+offset_right = 152.0
+offset_bottom = 122.0
+scale = Vector2(3, 3)
+theme_override_fonts/font = ExtResource("3_2wh52")
+text = "Pixel Blaster"
+
+[connection signal="mouse_entered" from="Control/VBoxContainer/Start" to="." method="_on_start_mouse_entered"]
+[connection signal="pressed" from="Control/VBoxContainer/Start" to="." method="_on_start_pressed"]
+[connection signal="mouse_entered" from="Control/VBoxContainer/Score" to="." method="_on_score_mouse_entered"]
+[connection signal="pressed" from="Control/VBoxContainer/Score" to="." method="_on_score_pressed"]
+[connection signal="mouse_entered" from="Control/VBoxContainer/Options" to="." method="_on_options_mouse_entered"]
+[connection signal="pressed" from="Control/VBoxContainer/Options" to="." method="_on_options_pressed"]
+[connection signal="mouse_entered" from="Control/VBoxContainer/Quit" to="." method="_on_quit_mouse_entered"]
+[connection signal="pressed" from="Control/VBoxContainer/Quit" to="." method="_on_quit_pressed"]
+[connection signal="value_changed" from="Control/HSlider" to="." method="_on_h_slider_value_changed"]
+[connection signal="pressed" from="Control/Back" to="." method="_on_back_pressed"]

@@ -1,0 +1,61 @@
+[gd_scene load_steps=6 format=3 uid="uid://cyuhqbmriiiy1"]
+
+[ext_resource type="Texture2D" uid="uid://cve3lbqcfmn8o" path="res://assets/Opening.jpg" id="1_p5iyt"]
+[ext_resource type="Script" uid="uid://chrtkswn7l2wj" path="res://scripts/Opening.gd" id="1_rp10g"]
+
+[sub_resource type="Animation" id="Animation_3lqcv"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Opening:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_rp10g"]
+resource_name = "fade_in"
+length = 4.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Opening:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.43333, 2.5, 3.96667),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_f4vo8"]
+_data = {
+&"RESET": SubResource("Animation_3lqcv"),
+&"fade_in": SubResource("Animation_rp10g")
+}
+
+[node name="Opening" type="Node"]
+script = ExtResource("1_rp10g")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+offset_right = 399.0
+offset_bottom = 600.0
+
+[node name="Opening" type="Sprite2D" parent="."]
+modulate = Color(1, 1, 1, 0)
+position = Vector2(199, 295)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("1_p5iyt")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_f4vo8")
+}
+
+[connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]

@@ -1,0 +1,49 @@
+[gd_scene load_steps=7 format=3 uid="uid://bwj1b10eu8yul"]
+
+[ext_resource type="Texture2D" uid="uid://cos66nioitatu" path="res://assets/background-black.png" id="1_34tde"]
+[ext_resource type="Script" uid="uid://djhk7wv01u6n0" path="res://scripts/GameManager.gd" id="1_jg7te"]
+[ext_resource type="PackedScene" uid="uid://byiv5g53akw0k" path="res://scenes/Player.tscn" id="2_qppyr"]
+[ext_resource type="Script" uid="uid://c8q0fqdj1664e" path="res://scripts/Spawner.gd" id="3_4dhvd"]
+[ext_resource type="Texture2D" uid="uid://cu16b54ikmsf7" path="res://assets/heart.png" id="4_3dus2"]
+[ext_resource type="Script" uid="uid://cw5w6vo71cb8n" path="res://scripts/HeartBar.gd" id="4_rtub8"]
+
+[node name="GameManager" type="Node"]
+script = ExtResource("1_jg7te")
+
+[node name="Background" type="Sprite2D" parent="."]
+position = Vector2(197, 288)
+scale = Vector2(2, 2)
+texture = ExtResource("1_34tde")
+
+[node name="Player" parent="." instance=ExtResource("2_qppyr")]
+
+[node name="Spawner" type="Node" parent="."]
+script = ExtResource("3_4dhvd")
+
+[node name="HeartBar" type="CanvasLayer" parent="."]
+script = ExtResource("4_rtub8")
+
+[node name="Control" type="Control" parent="HeartBar"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="HeartBar/Control"]
+layout_mode = 0
+offset_top = 563.0
+offset_right = 200.0
+offset_bottom = 627.0
+scale = Vector2(0.7, 0.7)
+
+[node name="Heart1" type="TextureRect" parent="HeartBar/Control/HBoxContainer"]
+layout_mode = 2
+texture = ExtResource("4_3dus2")
+
+[node name="Heart2" type="TextureRect" parent="HeartBar/Control/HBoxContainer"]
+layout_mode = 2
+texture = ExtResource("4_3dus2")
+
+[node name="Heart3" type="TextureRect" parent="HeartBar/Control/HBoxContainer"]
+layout_mode = 2
+texture = ExtResource("4_3dus2")

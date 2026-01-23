@@ -1,0 +1,17 @@
+[gd_scene load_steps=3 format=3 uid="uid://c05a2o0rwkkt6"]
+
+[ext_resource type="Texture2D" uid="uid://m3jepd5d55ew" path="res://assets/pixel_ship_red.png" id="1_3gvst"]
+[ext_resource type="Script" uid="uid://bsv3yyrghn8uu" path="res://scripts/Enemy.gd" id="1_55jtl"]
+
+[node name="Enemy" type="Area2D"]
+script = ExtResource("1_55jtl")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+rotation = 3.14159
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("1_3gvst")
+
+[node name="Collision" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(0, 14, 16, -6, -16, -6)
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
